@@ -15,6 +15,10 @@ body{background:var(--f);color:var(--t);font-family:"Public Sans",Calibri,Arial,
 .in{font-size:.45em;font-style:italic;color:var(--g)}
 .w{transition:color .25s}.w.le{color:#5C6680}.w.cu{color:#fff;background:#E9C46A33;border-radius:6px}
 .cita{color:var(--o)}.cita.le{color:#8B7A4C}
+.en{color:#8FD3FF;font-weight:700}.en.le{color:#4F6C80}
+#texto p.li{margin:0 0 .35em;padding-left:1.1em;position:relative}#texto p.li::before{content:"•";position:absolute;left:0;color:var(--o)}
+#texto p.mk{font-size:.62em;font-weight:700;color:#16213A;background:var(--o);border-radius:12px;padding:.25em .6em;margin:1.2em 0 .6em;display:inline-block}
+#texto p.mk.cam{background:#4CC17A}
 #guia{position:absolute;left:0;right:0;top:32%;height:0;border-top:3px solid #E9C46A88;pointer-events:none}
 #guia::before{content:"";position:absolute;left:12px;top:-14px;border:12px solid transparent;border-left:18px solid var(--o)}
 #barra{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;background:#16213Af2;border-top:1px solid #ffffff22;transition:opacity .4s;z-index:5}
@@ -51,7 +55,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--o);outline-offs
  <div class="caja">
   <h1>Teleprompter</h1>
   <p>Carga tu guion. Se queda guardado solo en esta computadora; no se sube a internet.</p>
-  <p>Formato: las líneas que empiezan con <code>#</code> son títulos de bloque y no se leen. Lo que va entre corchetes, <code>[así]</code>, son indicaciones. Las frases entre «comillas» salen en dorado.</p>
+  <p>Formato: las líneas que empiezan con <code>#</code> son títulos de bloque y no se leen. Lo que va entre corchetes, <code>[así]</code>, son indicaciones. Las frases entre «comillas» salen en dorado. Una línea que empieza con <code>-</code> sale como lista. Las palabras entre <code>*asteriscos*</code> se resaltan. Una línea que empieza con <code>&gt;&gt;</code> es un aviso grande, como el cambio de diapositiva.</p>
   <div class="fila"><label class="bt" for="archivo">Abrir archivo de guion</label><input id="archivo" type="file" accept=".txt,text/plain" hidden></div>
   <textarea id="pega" placeholder="…o pega aquí el guion completo"></textarea>
   <div class="fila"><button id="listo" style="background:#E9C46A;color:#16213A;border-color:#E9C46A">Usar este guion</button></div>
@@ -73,15 +77,18 @@ function pinta(t){
  W=[];let h='';
  t.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;
   if(l.startsWith('#')){h+=`<p class="bl">${esc(l.replace(/^#+\s*/,''))}</p>`;return}
-  let out='',cita=false;
+  if(l.startsWith('>>')){const t=l.replace(/^>>\s*/,'');h+=`<p class="mk${/a cuadro/i.test(t)?' cam':''}">${esc(t)}</p>`;return}
+  let li=false;if(/^[-•]\s+/.test(l)){li=true;l=l.replace(/^[-•]\s+/,'')}
+  let out='',cita=false,en=false;
   l.split(/(\[[^\]]*\])/).forEach(seg=>{
    if(/^\[.*\]$/.test(seg)){out+=`<span class="in">${esc(seg.slice(1,-1))}</span> `;return}
    seg.split(/(\s+)/).forEach(w=>{if(!w.trim()){out+=w;return}
     if(w.includes('«'))cita=true;
-    const n=toks(w);const cl='w'+(cita?' cita':'');
-    if(n.length){out+=`<span class="${cl}" data-i="${W.length}">${esc(w)}</span>`;n.forEach((x,k)=>W.push({n:x,i:W.length-k}))}else out+=esc(w);
+    const abre=/^[¡¿«("]*\*/.test(w),cierra=/[^*\s]\*[^\wáéíóúñ]*$/i.test(w);if(abre)en=true;const ve=w.replace(/\*/g,'');
+    const n=toks(ve);const cl='w'+(cita?' cita':'')+(en?' en':'');if(cierra)en=false;
+    if(n.length){out+=`<span class="${cl}" data-i="${W.length}">${esc(ve)}</span>`;n.forEach((x,k)=>W.push({n:x,i:W.length-k}))}else out+=esc(w);
     if(w.includes('»'))cita=false})});
-  h+=`<p>${out}</p>`});
+  h+=`<p${li?' class="li"':''}>${out}</p>`});
  // W guarda una entrada por palabra normalizada; i apunta al span visible
  ui.texto.innerHTML=h;const sp=[...ui.texto.querySelectorAll('.w')];
  const mapa={};sp.forEach(s=>mapa[s.dataset.i]=s);W.forEach((w,k)=>{let j=k;while(j>=0&&!mapa[j])j--;w.el=mapa[j]});
