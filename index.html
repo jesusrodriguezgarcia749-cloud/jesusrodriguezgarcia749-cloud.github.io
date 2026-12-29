@@ -229,26 +229,31 @@ body{
   .brand-text{ font-size:1.2rem; }
 }
 
-/* Menú de secciones (baja a cada sección) */
-html{ scroll-behavior:smooth; }
-.menu-secciones{ position:sticky; top:0; z-index:20; background:var(--cream); backdrop-filter:blur(6px); border-bottom:1px solid rgba(0,0,0,.08); }
-.menu-sec-in{ display:flex; gap:8px; overflow-x:auto; padding:10px 0; scrollbar-width:none; }
-.menu-sec-in::-webkit-scrollbar{ display:none; }
-.menu-secciones a{ flex:none; padding:8px 14px; border-radius:999px; border:1px solid rgba(0,0,0,.15); color:inherit; text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap; }
-.menu-secciones a:hover,.menu-secciones a:focus-visible{ background:#1f1a14; color:#faf6ee; }
-.seccion{ scroll-margin-top:60px; }
-.materia.inactiva{ opacity:.62; cursor:default; }
-.materia.inactiva:hover{ transform:none; box-shadow:none; }
-.institucional{ margin-top:0; }
 
-/* Secciones desplegables */
-.desp > summary{ list-style:none; cursor:pointer; position:relative; padding-right:48px; }
-.desp > summary::-webkit-details-marker{ display:none; }
-.desp > summary h2{ margin-bottom:6px; }
-.desp-flecha{ position:absolute; right:0; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(0,0,0,.18); font-size:1.2rem; transition:transform .25s; }
-.desp[open] .desp-flecha{ transform:translateY(-50%) rotate(180deg); }
-.desp:not([open]) > summary{ padding-bottom:14px; border-bottom:1px solid rgba(0,0,0,.1); }
-.materia.inactiva{ opacity:.85; }
+
+/* Entradas grandes */
+html{ scroll-behavior:smooth; }
+.entradas-sec{ padding-bottom:0; }
+.entradas{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:16px; }
+@media (min-width:860px){ .entradas{ grid-template-columns:repeat(4,1fr); } }
+.entrada{ font:inherit; text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:4px; padding:18px 16px; border-radius:18px; border:2px solid transparent; background:var(--card); color:inherit; box-shadow:0 2px 10px rgba(0,0,0,.06); transition:transform .2s, box-shadow .2s, border-color .2s; }
+.entrada:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.1); }
+.entrada-ico{ font-size:2.2rem; line-height:1; margin-bottom:6px; }
+.entrada-t{ font-weight:700; font-size:1.05rem; color:var(--c); }
+.entrada-s{ font-size:.85rem; opacity:.75; }
+.entrada.on{ border-color:var(--c); background:color-mix(in srgb, var(--c) 9%, var(--card)); }
+.panel{ scroll-margin-top:12px; animation:panelIn .35s ease; }
+@keyframes panelIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+.carrera{ margin-top:22px; }
+.carrera-tit{ font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; opacity:.7; margin:0 0 10px; }
+.materia.inactiva{ opacity:.85; cursor:default; }
+.materia.inactiva:hover{ transform:none; box-shadow:none; }
+.anteriores{ margin-top:30px; }
+.anteriores > summary{ list-style:none; cursor:pointer; position:relative; font-weight:700; padding:12px 48px 12px 0; border-top:1px solid rgba(0,0,0,.1); border-bottom:1px solid rgba(0,0,0,.1); }
+.anteriores > summary::-webkit-details-marker{ display:none; }
+.anteriores .materias{ margin-top:14px; }
+.desp-flecha{ position:absolute; right:0; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(0,0,0,.18); transition:transform .25s; }
+.anteriores[open] .desp-flecha{ transform:translateY(-50%) rotate(180deg); }
 </style>
 </head>
 <body>
@@ -274,24 +279,26 @@ html{ scroll-behavior:smooth; }
     </div>
   </section>
 
-  <!-- ===================== MENÚ DE SECCIONES ===================== -->
-  <nav class="menu-secciones" aria-label="Secciones">
-    <div class="wrap menu-sec-in">
-      <a href="#clases">Mis clases universitarias</a>
-      <a href="#ludico">Laboratorio Lúdico</a>
-      <a href="#secundaria">Secundaria</a>
-      <a href="#coordinacion">Coordinación</a>
-    </div>
-  </nav>
-
-  <!-- ===================== MIS CLASES UNIVERSITARIAS ===================== -->
-  <section class="seccion" id="clases">
+  <!-- ===================== ENTRADAS (tarjetas grandes) ===================== -->
+  <section class="seccion entradas-sec">
     <div class="wrap">
-      <details class="desp" id="d-clases" open><summary><p class="seccion-eyebrow">ITES René Descartes</p>
-      <h2>Mis clases universitarias</h2><span class="desp-flecha" aria-hidden="true">▾</span></summary>
-      <p class="seccion-sub">Elige tu materia. Cada plataforma vive de forma independiente, con sus propias reglas y su propio panel docente.</p>
-      <div class="materias">
-        <a class="materia" style="--acento:#6B7A5E" href="https://jesusrodriguezgarcia749-cloud.github.io/origen-de-las-cocinas/">
+      <p class="seccion-eyebrow">Bienvenido</p>
+      <h2>¿A dónde quieres entrar?</h2>
+      <div class="entradas" role="tablist">
+        <button type="button" class="entrada on" data-panel="clases" role="tab" aria-selected="true" style="--c:#8A5A1F"><span class="entrada-ico" aria-hidden="true">🎓</span><span class="entrada-t">Mis clases universitarias</span><span class="entrada-s">ITES René Descartes</span></button>
+        <button type="button" class="entrada" data-panel="ludico" role="tab" aria-selected="false" style="--c:#2E6E62"><span class="entrada-ico" aria-hidden="true">🎮</span><span class="entrada-t">Laboratorio Lúdico</span><span class="entrada-s">Juegos didácticos</span></button>
+        <button type="button" class="entrada" data-panel="secundaria" role="tab" aria-selected="false" style="--c:#3F6B4A"><span class="entrada-ico" aria-hidden="true">🏫</span><span class="entrada-t">Secundaria</span><span class="entrada-s">Secundaria Técnica 17</span></button>
+        <button type="button" class="entrada" data-panel="coordinacion" role="tab" aria-selected="false" style="--c:#3A3A3A"><span class="entrada-ico" aria-hidden="true">🔒</span><span class="entrada-t">Coordinación</span><span class="entrada-s">Solo personal autorizado</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion panel on" id="clases" role="tabpanel">
+    <div class="wrap">
+      <p class="seccion-eyebrow">ITES René Descartes</p>
+      <h2>Mis clases universitarias</h2>
+      <p class="seccion-sub">Busca tu carrera y entra a tu materia. Cada plataforma tiene sus propias reglas y su propio panel docente.</p>
+      <div class="carrera"><h3 class="carrera-tit">Artes Culinarias</h3><div class="materias"><a class="materia" style="--acento:#6B7A5E" href="https://jesusrodriguezgarcia749-cloud.github.io/origen-de-las-cocinas/">
           <div class="materia-top">
             <h3 class="materia-nombre">Origen de las Cocinas</h3>
             <span class="chip">Activa</span>
@@ -301,30 +308,7 @@ html{ scroll-behavior:smooth; }
             <span class="materia-meta"><span>ITES René Descartes</span><span>Artes Culinarias</span></span>
             <span class="materia-flecha">→</span>
           </div>
-        </a>
-        <a class="materia" style="--acento:#2E5E8C" href="https://jesusrodriguezgarcia749-cloud.github.io/epistemologia-y-pedagogia/">
-          <div class="materia-top">
-            <h3 class="materia-nombre">Epistemología y Pedagogía</h3>
-            <span class="chip">Activa</span>
-          </div>
-          <p class="materia-desc">¿Puede la pedagogía ser ciencia? De Popper, Kuhn y Morin a la neurociencia y la Nueva Escuela Mexicana — con el ensayo final "El quehacer científico de la pedagogía" como eje del curso.</p>
-          <div class="materia-pie">
-            <span class="materia-meta"><span>ITES René Descartes</span><span>Pedagogía</span></span>
-            <span class="materia-flecha">→</span>
-          </div>
-        </a>
-        <div class="materia inactiva" style="--acento:#4B3F9E" aria-disabled="true">
-          <div class="materia-top">
-            <h3 class="materia-nombre">Metodología de la Investigación</h3>
-            <span class="chip">Enero 2027</span>
-          </div>
-          <p class="materia-desc">Cómo plantear un problema, formular preguntas de investigación y diseñar un estudio riguroso. Disponible al iniciar el cuatrimestre.</p>
-          <div class="materia-pie">
-            <span class="materia-meta"><span>ITES René Descartes</span><span>Programación</span></span>
-            <span class="materia-flecha">·</span>
-          </div>
-        </div>
-        <div class="materia inactiva" style="--acento:#B5562B" aria-disabled="true">
+        </a><div class="materia inactiva" style="--acento:#B5562B" aria-disabled="true">
           <div class="materia-top">
             <h3 class="materia-nombre">Metodología de la Investigación aplicada a la Gastronomía</h3>
             <span class="chip">Enero 2027</span>
@@ -334,8 +318,32 @@ html{ scroll-behavior:smooth; }
             <span class="materia-meta"><span>ITES René Descartes</span><span>Artes Culinarias</span></span>
             <span class="materia-flecha">·</span>
           </div>
-        </div>
-        <a class="materia" style="--acento:#A63D2F" href="https://jesusrodriguezgarcia749-cloud.github.io/expresion-oral-escrita/">
+        </div></div></div>
+      <div class="carrera"><h3 class="carrera-tit">Programación</h3><div class="materias"><div class="materia inactiva" style="--acento:#4B3F9E" aria-disabled="true">
+          <div class="materia-top">
+            <h3 class="materia-nombre">Metodología de la Investigación</h3>
+            <span class="chip">Enero 2027</span>
+          </div>
+          <p class="materia-desc">Cómo plantear un problema, formular preguntas de investigación y diseñar un estudio riguroso. Disponible al iniciar el cuatrimestre.</p>
+          <div class="materia-pie">
+            <span class="materia-meta"><span>ITES René Descartes</span><span>Programación</span></span>
+            <span class="materia-flecha">·</span>
+          </div>
+        </div></div></div>
+      <div class="carrera"><h3 class="carrera-tit">Pedagogía</h3><div class="materias"><a class="materia" style="--acento:#2E5E8C" href="https://jesusrodriguezgarcia749-cloud.github.io/epistemologia-y-pedagogia/">
+          <div class="materia-top">
+            <h3 class="materia-nombre">Epistemología y Pedagogía</h3>
+            <span class="chip">Activa</span>
+          </div>
+          <p class="materia-desc">¿Puede la pedagogía ser ciencia? De Popper, Kuhn y Morin a la neurociencia y la Nueva Escuela Mexicana — con el ensayo final "El quehacer científico de la pedagogía" como eje del curso.</p>
+          <div class="materia-pie">
+            <span class="materia-meta"><span>ITES René Descartes</span><span>Pedagogía</span></span>
+            <span class="materia-flecha">→</span>
+          </div>
+        </a></div></div>
+      <details class="anteriores">
+        <summary>Cursos anteriores <span class="desp-flecha" aria-hidden="true">▾</span></summary>
+        <div class="materias"><a class="materia" style="--acento:#A63D2F" href="https://jesusrodriguezgarcia749-cloud.github.io/expresion-oral-escrita/">
           <div class="materia-top">
             <h3 class="materia-nombre">Expresión Oral y Escrita</h3>
             <span class="chip">Activa</span>
@@ -345,8 +353,7 @@ html{ scroll-behavior:smooth; }
             <span class="materia-meta"><span>ITES René Descartes</span><span>Ciencias de la Comunicación</span></span>
             <span class="materia-flecha">→</span>
           </div>
-        </a>
-        <a class="materia" style="--acento:#C98A2C" href="https://jesusrodriguezgarcia749-cloud.github.io/bases-culinarias/">
+        </a><a class="materia" style="--acento:#C98A2C" href="https://jesusrodriguezgarcia749-cloud.github.io/bases-culinarias/">
           <div class="materia-top">
             <h3 class="materia-nombre">Bases Culinarias</h3>
             <span class="chip">Activa</span>
@@ -356,20 +363,17 @@ html{ scroll-behavior:smooth; }
             <span class="materia-meta"><span>ITES René Descartes</span><span>Artes Culinarias</span></span>
             <span class="materia-flecha">→</span>
           </div>
-        </a>
-      </div>
-    </details>
+        </a></div>
+      </details>
     </div>
   </section>
 
-  <!-- ===================== LABORATORIO LÚDICO ===================== -->
-  <section class="seccion" id="ludico">
+  <section class="seccion panel" id="ludico" role="tabpanel" hidden>
     <div class="wrap">
-      <details class="desp" id="d-ludico"><summary><p class="seccion-eyebrow">Juegos didácticos</p>
-      <h2>Laboratorio Lúdico</h2><span class="desp-flecha" aria-hidden="true">▾</span></summary>
+      <p class="seccion-eyebrow">Juegos didácticos</p>
+      <h2>Laboratorio Lúdico</h2>
       <p class="seccion-sub">Juegos para practicar y repasar, abiertos para cualquier alumno.</p>
-      <div class="materias">
-        <a class="materia" style="--acento:#2E6E62" href="https://jesusrodriguezgarcia749-cloud.github.io/tildate/">
+      <div class="materias"><a class="materia" style="--acento:#2E6E62" href="https://jesusrodriguezgarcia749-cloud.github.io/tildate/">
           <div class="materia-top">
             <h3 class="materia-nombre">TÍLDATE</h3>
             <span class="chip chip-juego">Juego</span>
@@ -379,20 +383,16 @@ html{ scroll-behavior:smooth; }
             <span class="materia-meta"><span>Juego didáctico</span><span>Refuerzo de ortografía</span></span>
             <span class="materia-flecha">→</span>
           </div>
-        </a>
-      </div>
-    </details>
+        </a></div>
     </div>
   </section>
 
-  <!-- ===================== SECUNDARIA ===================== -->
-  <section class="seccion" id="secundaria">
+  <section class="seccion panel" id="secundaria" role="tabpanel" hidden>
     <div class="wrap">
-      <details class="desp" id="d-secundaria"><summary><p class="seccion-eyebrow">Escuela Secundaria Técnica 17 · Turno Vespertino</p>
-      <h2>Secundaria</h2><span class="desp-flecha" aria-hidden="true">▾</span></summary>
+      <p class="seccion-eyebrow">Escuela Secundaria Técnica 17 · Turno Vespertino</p>
+      <h2>Secundaria</h2>
       <p class="seccion-sub">Proyectos educativos de la Escuela Secundaria Técnica 17, Campeche.</p>
-      <div class="materias">
-        <a class="materia" style="--acento:#3F6B4A" href="https://jesusrodriguezgarcia749-cloud.github.io/raices-y-estrellas/">
+      <div class="materias"><a class="materia" style="--acento:#3F6B4A" href="https://jesusrodriguezgarcia749-cloud.github.io/raices-y-estrellas/">
             <div class="materia-top">
               <h3 class="materia-nombre">Raíces y Estrellas EST17</h3>
               <span class="chip">Lectura</span>
@@ -402,21 +402,16 @@ html{ scroll-behavior:smooth; }
               <span class="materia-meta"><span>Secundaria Técnica 17</span><span>Campeche</span></span>
               <span class="materia-flecha">→</span>
             </div>
-          </a>
-      </div>
-    </details>
+          </a></div>
     </div>
   </section>
 
-  <!-- ===================== COORDINACIÓN ===================== -->
-  <section class="seccion" id="coordinacion">
+  <section class="seccion panel" id="coordinacion" role="tabpanel" hidden>
     <div class="wrap">
-      <!-- ============ ACCESO INSTITUCIONAL ============ -->
       <div class="institucional">
-        <details class="desp" id="d-coordinacion"><summary><p class="seccion-eyebrow">Acceso institucional</p>
-        <h2>Solo personal autorizado</h2><span class="desp-flecha" aria-hidden="true">▾</span></summary>
+        <p class="seccion-eyebrow">Acceso institucional</p>
+        <h2>Solo personal autorizado</h2>
         <p class="seccion-sub">Consulta de calificaciones y reportes por alumno. Requiere cuenta institucional.</p>
-
         <a class="acceso" href="https://jesusrodriguezgarcia749-cloud.github.io/coordinacion-academica-ites/">
           <span class="acceso-icono">CA</span>
           <span class="acceso-texto">
@@ -425,7 +420,7 @@ html{ scroll-behavior:smooth; }
           </span>
           <span class="acceso-flecha">→</span>
         </a>
-      </details></div>
+      </div>
     </div>
   </section>
 
@@ -443,9 +438,10 @@ html{ scroll-behavior:smooth; }
 <script src="temporadas.js?v=2026103102"></script>
 
 <script>
-// El menú abre la sección desplegable y baja a ella
-document.querySelectorAll('.menu-secciones a').forEach(a=>a.addEventListener('click',e=>{
-  const d=document.getElementById('d-'+a.getAttribute('href').slice(1)); if(d) d.open=true;
+// Tarjetas grandes: muestran su sección debajo
+document.querySelectorAll('.entrada').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.entrada').forEach(x=>{ const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on); });
+  document.querySelectorAll('.panel').forEach(p=>{ const on=p.id===b.dataset.panel; p.hidden=!on; p.classList.toggle('on',on); if(on) p.scrollIntoView({behavior:'smooth',block:'start'}); });
 }));
 </script>
 </body>
