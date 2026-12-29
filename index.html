@@ -228,6 +228,18 @@ body{
   .materia:first-child{ grid-column:1 / -1; }
   .brand-text{ font-size:1.2rem; }
 }
+
+/* Menú de secciones (baja a cada sección) */
+html{ scroll-behavior:smooth; }
+.menu-secciones{ position:sticky; top:0; z-index:20; background:var(--cream); backdrop-filter:blur(6px); border-bottom:1px solid rgba(0,0,0,.08); }
+.menu-sec-in{ display:flex; gap:8px; overflow-x:auto; padding:10px 0; scrollbar-width:none; }
+.menu-sec-in::-webkit-scrollbar{ display:none; }
+.menu-secciones a{ flex:none; padding:8px 14px; border-radius:999px; border:1px solid rgba(0,0,0,.15); color:inherit; text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap; }
+.menu-secciones a:hover,.menu-secciones a:focus-visible{ background:#1f1a14; color:#faf6ee; }
+.seccion{ scroll-margin-top:60px; }
+.materia.inactiva{ opacity:.62; cursor:default; }
+.materia.inactiva:hover{ transform:none; box-shadow:none; }
+.institucional{ margin-top:0; }
 </style>
 </head>
 <body>
@@ -253,39 +265,23 @@ body{
     </div>
   </section>
 
-  <!-- ===================== ASIGNATURAS ===================== -->
-  <section class="seccion">
+  <!-- ===================== MENÚ DE SECCIONES ===================== -->
+  <nav class="menu-secciones" aria-label="Secciones">
+    <div class="wrap menu-sec-in">
+      <a href="#clases">Mis clases universitarias</a>
+      <a href="#ludico">Laboratorio Lúdico</a>
+      <a href="#secundaria">Secundaria</a>
+      <a href="#coordinacion">Coordinación</a>
+    </div>
+  </nav>
+
+  <!-- ===================== MIS CLASES UNIVERSITARIAS ===================== -->
+  <section class="seccion" id="clases">
     <div class="wrap">
-      <p class="seccion-eyebrow">Asignaturas</p>
-      <h2>Elige tu plataforma</h2>
-      <p class="seccion-sub">Cada plataforma vive de forma independiente, con sus propias reglas y su propio panel docente.</p>
-
+      <p class="seccion-eyebrow">ITES René Descartes</p>
+      <h2>Mis clases universitarias</h2>
+      <p class="seccion-sub">Elige tu materia. Cada plataforma vive de forma independiente, con sus propias reglas y su propio panel docente.</p>
       <div class="materias">
-
-        <a class="materia" style="--acento:#C98A2C" href="https://jesusrodriguezgarcia749-cloud.github.io/bases-culinarias/">
-          <div class="materia-top">
-            <h3 class="materia-nombre">Bases Culinarias</h3>
-            <span class="chip">Activa</span>
-          </div>
-          <p class="materia-desc">Fundamentos de la cocina profesional: géneros culinarios, mise en place, medición y estandarización, y termodinámica de la cocción.</p>
-          <div class="materia-pie">
-            <span class="materia-meta"><span>ITES René Descartes</span><span>Artes Culinarias</span></span>
-            <span class="materia-flecha">→</span>
-          </div>
-        </a>
-
-        <a class="materia" style="--acento:#A63D2F" href="https://jesusrodriguezgarcia749-cloud.github.io/expresion-oral-escrita/">
-          <div class="materia-top">
-            <h3 class="materia-nombre">Expresión Oral y Escrita</h3>
-            <span class="chip">Activa</span>
-          </div>
-          <p class="materia-desc">Comunicación, ortografía, redacción y oratoria — con el proyecto de cuatrimestre "Mi Voz, Mi Historia" como eje del curso.</p>
-          <div class="materia-pie">
-            <span class="materia-meta"><span>ITES René Descartes</span><span>Ciencias de la Comunicación</span></span>
-            <span class="materia-flecha">→</span>
-          </div>
-        </a>
-
         <a class="materia" style="--acento:#6B7A5E" href="https://jesusrodriguezgarcia749-cloud.github.io/origen-de-las-cocinas/">
           <div class="materia-top">
             <h3 class="materia-nombre">Origen de las Cocinas</h3>
@@ -297,7 +293,6 @@ body{
             <span class="materia-flecha">→</span>
           </div>
         </a>
-
         <a class="materia" style="--acento:#2E5E8C" href="https://jesusrodriguezgarcia749-cloud.github.io/epistemologia-y-pedagogia/">
           <div class="materia-top">
             <h3 class="materia-nombre">Epistemología y Pedagogía</h3>
@@ -309,7 +304,61 @@ body{
             <span class="materia-flecha">→</span>
           </div>
         </a>
+        <div class="materia inactiva" style="--acento:#7A6A8C" aria-disabled="true">
+          <div class="materia-top">
+            <h3 class="materia-nombre">Metodología de la Investigación</h3>
+            <span class="chip">Enero 2027</span>
+          </div>
+          <p class="materia-desc">Cómo plantear un problema, formular preguntas de investigación y diseñar un estudio riguroso. Disponible al iniciar el cuatrimestre.</p>
+          <div class="materia-pie">
+            <span class="materia-meta"><span>ITES René Descartes</span><span>Programación</span></span>
+            <span class="materia-flecha">·</span>
+          </div>
+        </div>
+        <div class="materia inactiva" style="--acento:#7A6A8C" aria-disabled="true">
+          <div class="materia-top">
+            <h3 class="materia-nombre">Metodología de la Investigación aplicada a la Gastronomía</h3>
+            <span class="chip">Enero 2027</span>
+          </div>
+          <p class="materia-desc">La investigación científica al servicio de la cocina: del problema al protocolo. Disponible al iniciar el cuatrimestre.</p>
+          <div class="materia-pie">
+            <span class="materia-meta"><span>ITES René Descartes</span><span>Artes Culinarias</span></span>
+            <span class="materia-flecha">·</span>
+          </div>
+        </div>
+        <a class="materia" style="--acento:#A63D2F" href="https://jesusrodriguezgarcia749-cloud.github.io/expresion-oral-escrita/">
+          <div class="materia-top">
+            <h3 class="materia-nombre">Expresión Oral y Escrita</h3>
+            <span class="chip">Activa</span>
+          </div>
+          <p class="materia-desc">Comunicación, ortografía, redacción y oratoria — con el proyecto de cuatrimestre "Mi Voz, Mi Historia" como eje del curso.</p>
+          <div class="materia-pie">
+            <span class="materia-meta"><span>ITES René Descartes</span><span>Ciencias de la Comunicación</span></span>
+            <span class="materia-flecha">→</span>
+          </div>
+        </a>
+        <a class="materia" style="--acento:#C98A2C" href="https://jesusrodriguezgarcia749-cloud.github.io/bases-culinarias/">
+          <div class="materia-top">
+            <h3 class="materia-nombre">Bases Culinarias</h3>
+            <span class="chip">Activa</span>
+          </div>
+          <p class="materia-desc">Fundamentos de la cocina profesional: géneros culinarios, mise en place, medición y estandarización, y termodinámica de la cocción.</p>
+          <div class="materia-pie">
+            <span class="materia-meta"><span>ITES René Descartes</span><span>Artes Culinarias</span></span>
+            <span class="materia-flecha">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
+  <!-- ===================== LABORATORIO LÚDICO ===================== -->
+  <section class="seccion" id="ludico">
+    <div class="wrap">
+      <p class="seccion-eyebrow">Juegos didácticos</p>
+      <h2>Laboratorio Lúdico</h2>
+      <p class="seccion-sub">Juegos para practicar y repasar, abiertos para cualquier alumno.</p>
+      <div class="materias">
         <a class="materia" style="--acento:#2E6E62" href="https://jesusrodriguezgarcia749-cloud.github.io/tildate/">
           <div class="materia-top">
             <h3 class="materia-nombre">TÍLDATE</h3>
@@ -317,20 +366,22 @@ body{
           </div>
           <p class="materia-desc">Practica tildes, sílabas, hiatos y las letras que más se confunden (B/V, S/Z/C, G/J, H, LL/Y, X) — con modo Estudio sin tiempo y modo Reto con ranking en vivo.</p>
           <div class="materia-pie">
-            <span class="materia-meta"><span>ITES René Descartes</span><span>Refuerzo de ortografía</span></span>
+            <span class="materia-meta"><span>Juego didáctico</span><span>Refuerzo de ortografía</span></span>
             <span class="materia-flecha">→</span>
           </div>
         </a>
-
       </div>
+    </div>
+  </section>
 
-      <!-- ============ OTROS PROYECTOS ============ -->
-      <div class="otros-proyectos">
-        <p class="seccion-eyebrow">Otros proyectos</p>
-        <h2>Más allá del aula universitaria</h2>
-        <p class="seccion-sub">Proyectos educativos de la Escuela Secundaria Técnica 17, Turno Vespertino, Campeche.</p>
-        <div class="materias">
-          <a class="materia" style="--acento:#3F6B4A" href="https://jesusrodriguezgarcia749-cloud.github.io/raices-y-estrellas/">
+  <!-- ===================== SECUNDARIA ===================== -->
+  <section class="seccion" id="secundaria">
+    <div class="wrap">
+      <p class="seccion-eyebrow">Escuela Secundaria Técnica 17 · Turno Vespertino</p>
+      <h2>Secundaria</h2>
+      <p class="seccion-sub">Proyectos educativos de la Escuela Secundaria Técnica 17, Campeche.</p>
+      <div class="materias">
+        <a class="materia" style="--acento:#3F6B4A" href="https://jesusrodriguezgarcia749-cloud.github.io/raices-y-estrellas/">
             <div class="materia-top">
               <h3 class="materia-nombre">Raíces y Estrellas EST17</h3>
               <span class="chip">Lectura</span>
@@ -341,9 +392,13 @@ body{
               <span class="materia-flecha">→</span>
             </div>
           </a>
-        </div>
       </div>
+    </div>
+  </section>
 
+  <!-- ===================== COORDINACIÓN ===================== -->
+  <section class="seccion" id="coordinacion">
+    <div class="wrap">
       <!-- ============ ACCESO INSTITUCIONAL ============ -->
       <div class="institucional">
         <p class="seccion-eyebrow">Acceso institucional</p>
@@ -359,7 +414,6 @@ body{
           <span class="acceso-flecha">→</span>
         </a>
       </div>
-
     </div>
   </section>
 
