@@ -240,6 +240,15 @@ html{ scroll-behavior:smooth; }
 .materia.inactiva{ opacity:.62; cursor:default; }
 .materia.inactiva:hover{ transform:none; box-shadow:none; }
 .institucional{ margin-top:0; }
+
+/* Secciones desplegables */
+.desp > summary{ list-style:none; cursor:pointer; position:relative; padding-right:48px; }
+.desp > summary::-webkit-details-marker{ display:none; }
+.desp > summary h2{ margin-bottom:6px; }
+.desp-flecha{ position:absolute; right:0; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; display:grid; place-items:center; border:1px solid rgba(0,0,0,.18); font-size:1.2rem; transition:transform .25s; }
+.desp[open] .desp-flecha{ transform:translateY(-50%) rotate(180deg); }
+.desp:not([open]) > summary{ padding-bottom:14px; border-bottom:1px solid rgba(0,0,0,.1); }
+.materia.inactiva{ opacity:.85; }
 </style>
 </head>
 <body>
@@ -278,8 +287,8 @@ html{ scroll-behavior:smooth; }
   <!-- ===================== MIS CLASES UNIVERSITARIAS ===================== -->
   <section class="seccion" id="clases">
     <div class="wrap">
-      <p class="seccion-eyebrow">ITES René Descartes</p>
-      <h2>Mis clases universitarias</h2>
+      <details class="desp" id="d-clases" open><summary><p class="seccion-eyebrow">ITES René Descartes</p>
+      <h2>Mis clases universitarias</h2><span class="desp-flecha" aria-hidden="true">▾</span></summary>
       <p class="seccion-sub">Elige tu materia. Cada plataforma vive de forma independiente, con sus propias reglas y su propio panel docente.</p>
       <div class="materias">
         <a class="materia" style="--acento:#6B7A5E" href="https://jesusrodriguezgarcia749-cloud.github.io/origen-de-las-cocinas/">
@@ -304,7 +313,7 @@ html{ scroll-behavior:smooth; }
             <span class="materia-flecha">→</span>
           </div>
         </a>
-        <div class="materia inactiva" style="--acento:#7A6A8C" aria-disabled="true">
+        <div class="materia inactiva" style="--acento:#4B3F9E" aria-disabled="true">
           <div class="materia-top">
             <h3 class="materia-nombre">Metodología de la Investigación</h3>
             <span class="chip">Enero 2027</span>
@@ -315,7 +324,7 @@ html{ scroll-behavior:smooth; }
             <span class="materia-flecha">·</span>
           </div>
         </div>
-        <div class="materia inactiva" style="--acento:#7A6A8C" aria-disabled="true">
+        <div class="materia inactiva" style="--acento:#B5562B" aria-disabled="true">
           <div class="materia-top">
             <h3 class="materia-nombre">Metodología de la Investigación aplicada a la Gastronomía</h3>
             <span class="chip">Enero 2027</span>
@@ -349,14 +358,15 @@ html{ scroll-behavior:smooth; }
           </div>
         </a>
       </div>
+    </details>
     </div>
   </section>
 
   <!-- ===================== LABORATORIO LÚDICO ===================== -->
   <section class="seccion" id="ludico">
     <div class="wrap">
-      <p class="seccion-eyebrow">Juegos didácticos</p>
-      <h2>Laboratorio Lúdico</h2>
+      <details class="desp" id="d-ludico"><summary><p class="seccion-eyebrow">Juegos didácticos</p>
+      <h2>Laboratorio Lúdico</h2><span class="desp-flecha" aria-hidden="true">▾</span></summary>
       <p class="seccion-sub">Juegos para practicar y repasar, abiertos para cualquier alumno.</p>
       <div class="materias">
         <a class="materia" style="--acento:#2E6E62" href="https://jesusrodriguezgarcia749-cloud.github.io/tildate/">
@@ -371,14 +381,15 @@ html{ scroll-behavior:smooth; }
           </div>
         </a>
       </div>
+    </details>
     </div>
   </section>
 
   <!-- ===================== SECUNDARIA ===================== -->
   <section class="seccion" id="secundaria">
     <div class="wrap">
-      <p class="seccion-eyebrow">Escuela Secundaria Técnica 17 · Turno Vespertino</p>
-      <h2>Secundaria</h2>
+      <details class="desp" id="d-secundaria"><summary><p class="seccion-eyebrow">Escuela Secundaria Técnica 17 · Turno Vespertino</p>
+      <h2>Secundaria</h2><span class="desp-flecha" aria-hidden="true">▾</span></summary>
       <p class="seccion-sub">Proyectos educativos de la Escuela Secundaria Técnica 17, Campeche.</p>
       <div class="materias">
         <a class="materia" style="--acento:#3F6B4A" href="https://jesusrodriguezgarcia749-cloud.github.io/raices-y-estrellas/">
@@ -393,6 +404,7 @@ html{ scroll-behavior:smooth; }
             </div>
           </a>
       </div>
+    </details>
     </div>
   </section>
 
@@ -401,8 +413,8 @@ html{ scroll-behavior:smooth; }
     <div class="wrap">
       <!-- ============ ACCESO INSTITUCIONAL ============ -->
       <div class="institucional">
-        <p class="seccion-eyebrow">Acceso institucional</p>
-        <h2>Solo personal autorizado</h2>
+        <details class="desp" id="d-coordinacion"><summary><p class="seccion-eyebrow">Acceso institucional</p>
+        <h2>Solo personal autorizado</h2><span class="desp-flecha" aria-hidden="true">▾</span></summary>
         <p class="seccion-sub">Consulta de calificaciones y reportes por alumno. Requiere cuenta institucional.</p>
 
         <a class="acceso" href="https://jesusrodriguezgarcia749-cloud.github.io/coordinacion-academica-ites/">
@@ -413,7 +425,7 @@ html{ scroll-behavior:smooth; }
           </span>
           <span class="acceso-flecha">→</span>
         </a>
-      </div>
+      </details></div>
     </div>
   </section>
 
@@ -430,5 +442,11 @@ html{ scroll-behavior:smooth; }
      Fuera de temporada no muestra nada. Ver js del mismo archivo. -->
 <script src="temporadas.js?v=2026103102"></script>
 
+<script>
+// El menú abre la sección desplegable y baja a ella
+document.querySelectorAll('.menu-secciones a').forEach(a=>a.addEventListener('click',e=>{
+  const d=document.getElementById('d-'+a.getAttribute('href').slice(1)); if(d) d.open=true;
+}));
+</script>
 </body>
 </html>
